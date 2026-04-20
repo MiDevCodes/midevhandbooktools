@@ -1,0 +1,1667 @@
+Midevhandbook tools · HTML
+Copy
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MidevHandbook Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --bg2: #ede8dc;
+  --surface: #ffffff;
+  --surface2: #faf7f2;
+  --border: #d8d0c0;
+  --border2: #c8bfac;
+  --ink: #1a1714;
+  --ink2: #4a4540;
+  --ink3: #8a8278;
+  --red: #c0392b;
+  --green: #2d6a4f;
+  --blue: #1d3a6e;
+  --gold: #b8860b;
+  --radius: 4px;
+}
+ 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(0,0,0,0.04) 28px),
+    repeating-linear-gradient(90deg, transparent, transparent 27px, rgba(0,0,0,0.02) 28px);
+}
+ 
+/* ── HEADER ── */
+header {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0 32px;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 3px solid var(--red);
+}
+ 
+.logo-block {
+  padding: 14px 24px 14px 0;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  margin-right: 24px;
+}
+ 
+.logo-top {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: #fff;
+}
+ 
+.logo-top span { color: var(--red); }
+ 
+.logo-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+ 
+.header-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+}
+ 
+#live-clock {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+ 
+#live-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.1em;
+}
+ 
+.header-stamp {
+  align-self: center;
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  padding: 6px 12px;
+  transform: rotate(-2deg);
+  opacity: 0.8;
+}
+ 
+/* ── NAV ── */
+nav {
+  background: var(--ink);
+  display: flex;
+  gap: 2px;
+  padding: 0 32px;
+  overflow-x: auto;
+}
+ 
+nav button {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  background: transparent;
+  border: none;
+  padding: 12px 18px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+ 
+nav button:hover { color: rgba(255,255,255,0.8); }
+nav button.active { color: #fff; border-bottom-color: var(--red); }
+nav button .ni { font-size: 1rem; }
+ 
+/* ── MAIN ── */
+main { max-width: 1100px; margin: 0 auto; padding: 32px; }
+ 
+.panel { display: none; animation: slideIn 0.25s ease; }
+.panel.active { display: block; }
+ 
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 2px 3px 0 var(--border2);
+}
+ 
+.card + .card { margin-top: 20px; }
+ 
+.card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+ 
+.card-title .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+}
+ 
+/* ── GRID ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+ 
+/* ── INPUTS ── */
+input, textarea, select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.9rem;
+  padding: 9px 13px;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+ 
+input:focus, textarea:focus, select:focus { border-color: var(--blue); }
+textarea { resize: vertical; min-height: 100px; }
+ 
+/* ── BUTTONS ── */
+.btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 9px 18px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+ 
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { background: #a52d1f; }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: #2e2926; }
+.btn-ghost { background: transparent; color: var(--ink2); border: 1px solid var(--border2); }
+.btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+.btn-sm { padding: 6px 12px; font-size: 0.7rem; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { background: #1f4d39; }
+ 
+/* ━━━━━━━━━━━━━━━━━━━━━━ DASHBOARD ━━━━━━━━━━━━━━━━━━━━━━ */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+ 
+.dash-welcome {
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.dash-welcome::after {
+  content: 'MHT';
+  position: absolute;
+  right: -10px; top: -20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 8rem;
+  color: rgba(255,255,255,0.04);
+  letter-spacing: 0.1em;
+}
+ 
+.dash-welcome h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+ 
+.dash-welcome h2 span { color: var(--red); }
+ 
+.dash-welcome p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 1rem;
+}
+ 
+.quick-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+ 
+.quick-tool-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  color: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+ 
+.quick-tool-btn:hover { background: rgba(255,255,255,0.12); border-color: var(--red); }
+.quick-tool-btn .qicon { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+ 
+.dash-side { display: flex; flex-direction: column; gap: 14px; }
+ 
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  box-shadow: 2px 2px 0 var(--border2);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+ 
+.stat-icon {
+  font-size: 1.6rem;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg2);
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+ 
+.stat-info label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  display: block;
+}
+ 
+.stat-info strong {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+ 
+/* ━━━━━━━━━━━━━━━━━━━━━━ CALENDAR ━━━━━━━━━━━━━━━━━━━━━━ */
+.cal-layout { display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
+ 
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+ 
+.cal-month {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+}
+ 
+.cal-nav-btns { display: flex; gap: 8px; }
+.cal-nav-btns button {
+  width: 32px; height: 32px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--ink2);
+  transition: all 0.15s;
+}
+.cal-nav-btns button:hover { background: var(--ink); color: #fff; }
+ 
+.cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; }
+ 
+.cal-day-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  text-align: center;
+  padding: 6px 0;
+}
+ 
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+  border: 1px solid transparent;
+}
+ 
+.cal-cell:hover { background: var(--bg2); border-color: var(--border); }
+.cal-cell.other-month { color: var(--ink3); opacity: 0.4; }
+.cal-cell.today { background: var(--ink); color: #fff; font-weight: 600; }
+.cal-cell.selected { background: var(--red); color: #fff; }
+.cal-cell.has-event::after {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--red);
+  border-radius: 50%;
+  position: absolute;
+  bottom: 3px;
+}
+.cal-cell.today.has-event::after { background: #fff; }
+ 
+.event-dot { width: 5px; height: 5px; background: var(--red); border-radius: 50%; }
+ 
+/* Event sidebar */
+.event-list { display: flex; flex-direction: column; gap: 10px; }
+ 
+.event-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+ 
+.event-info strong { font-size: 0.88rem; display: block; }
+.event-info span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--ink3);
+}
+ 
+.event-form { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+ 
+/* ━━━━━━━━━━━━━━━━━━━━━━ NOTEPAD ━━━━━━━━━━━━━━━━━━━━━━ */
+.notes-layout { display: grid; grid-template-columns: 240px 1fr; gap: 20px; min-height: 500px; }
+ 
+.notes-list { display: flex; flex-direction: column; gap: 6px; }
+ 
+.note-item {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+ 
+.note-item:hover { border-color: var(--blue); }
+.note-item.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.note-item h4 { font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note-item span { font-size: 0.7rem; color: var(--ink3); }
+.note-item.active span { color: rgba(255,255,255,0.5); }
+ 
+.note-editor { display: flex; flex-direction: column; gap: 10px; }
+#note-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  border-radius: 0;
+  padding: 8px 0;
+}
+#note-title:focus { border-bottom-color: var(--blue); }
+#note-body {
+  flex: 1;
+  min-height: 380px;
+  line-height: 1.8;
+  font-size: 0.92rem;
+  background: repeating-linear-gradient(to bottom, transparent, transparent 27px, #e8e0d0 28px);
+  padding-top: 4px;
+}
+ 
+/* ━━━━━━━━━━━━━━━━━━━━━━ CALCULATOR ━━━━━━━━━━━━━━━━━━━━━━ */
+.calc-wrap { display: flex; gap: 20px; align-items: flex-start; }
+ 
+.calc {
+  width: 300px;
+  background: var(--ink);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 4px 6px 0 rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+ 
+.calc-display {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  text-align: right;
+}
+ 
+.calc-expr {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.35);
+  min-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+ 
+.calc-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+ 
+.calc-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+ 
+.calc-btns button {
+  padding: 14px 0;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s;
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+ 
+.calc-btns button:hover { background: rgba(255,255,255,0.16); transform: scale(1.04); }
+.calc-btns button:active { transform: scale(0.96); }
+.calc-btns .op { background: rgba(192,57,43,0.4); }
+.calc-btns .op:hover { background: rgba(192,57,43,0.6); }
+.calc-btns .eq { background: var(--red); grid-column: span 2; }
+.calc-btns .eq:hover { background: #a52d1f; }
+.calc-btns .ac { background: rgba(255,255,255,0.15); }
+.calc-btns .zero { grid-column: span 2; }
+ 
+.calc-history {
+  flex: 1;
+  max-height: 380px;
+  overflow-y: auto;
+}
+ 
+.hist-item {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-family: 'IBM Plex Mono', monospace;
+}
+ 
+.hist-item .hist-expr { font-size: 0.75rem; color: var(--ink3); }
+.hist-item .hist-result { font-size: 1rem; font-weight: 600; color: var(--ink); }
+ 
+/* ━━━━━━━━━━━━━━━━━━━━━━ TO-DO ━━━━━━━━━━━━━━━━━━━━━━ */
+.todo-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+ 
+.todo-add { display: flex; gap: 10px; margin-bottom: 16px; }
+ 
+.todo-filters {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+ 
+.filter-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--ink3);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+ 
+.filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+ 
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface2);
+  margin-bottom: 8px;
+  transition: all 0.15s;
+}
+ 
+.todo-item.done { opacity: 0.5; }
+.todo-item.done .todo-text { text-decoration: line-through; color: var(--ink3); }
+ 
+.todo-check {
+  width: 18px; height: 18px;
+  border: 2px solid var(--border2);
+  border-radius: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  color: transparent;
+}
+ 
+.todo-check.checked { background: var(--green); border-color: var(--green); color: #fff; }
+ 
+.todo-text { flex: 1; font-size: 0.9rem; line-height: 1.4; }
+ 
+.todo-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--ink3);
+  margin-top: 3px;
+}
+ 
+.todo-del { font-size: 0.8rem; color: var(--ink3); cursor: pointer; padding: 2px 4px; transition: color 0.1s; background: none; border: none; }
+.todo-del:hover { color: var(--red); }
+ 
+.priority-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+ 
+.pri-high { background: rgba(192,57,43,0.12); color: var(--red); }
+.pri-med { background: rgba(184,134,11,0.12); color: var(--gold); }
+.pri-low { background: rgba(45,106,79,0.12); color: var(--green); }
+ 
+/* ━━━━━━━━━━━━━━━━━━━━━━ TIMER ━━━━━━━━━━━━━━━━━━━━━━ */
+.timer-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+ 
+.timer-display {
+  text-align: center;
+  padding: 32px;
+  background: var(--ink);
+  border-radius: 8px;
+  box-shadow: 4px 6px 0 rgba(0,0,0,0.2);
+}
+ 
+#timer-time {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+  line-height: 1;
+}
+ 
+#timer-time.running { color: var(--accent2, #a8e6cf); }
+#timer-time.danger { color: var(--red); animation: pulse 1s infinite; }
+ 
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+ 
+.timer-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-top: 6px;
+  margin-bottom: 24px;
+}
+ 
+.timer-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+ 
+.timer-presets { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+ 
+.preset-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+ 
+.preset-btn:hover { border-color: var(--red); background: rgba(192,57,43,0.05); }
+ 
+.preset-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+ 
+.preset-time {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--ink3);
+}
+ 
+/* ━━━━━━━━━━━━━━━━━━━━━━ FLASHCARDS ━━━━━━━━━━━━━━━━━━━━━━ */
+.flash-layout { display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+ 
+.flash-card-container {
+  perspective: 1000px;
+  height: 280px;
+  cursor: pointer;
+}
+ 
+.flash-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+ 
+.flash-card-inner.flipped { transform: rotateY(180deg); }
+ 
+.flash-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+}
+ 
+.flash-front {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 4px 6px 0 rgba(0,0,0,0.2);
+}
+ 
+.flash-back {
+  background: var(--red);
+  color: #fff;
+  transform: rotateY(180deg);
+  box-shadow: 4px 6px 0 rgba(0,0,0,0.2);
+}
+ 
+.flash-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 16px;
+}
+ 
+.flash-text {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+ 
+.flash-hint {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  opacity: 0.4;
+  margin-top: 16px;
+  letter-spacing: 0.1em;
+}
+ 
+.flash-progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 14px 0;
+  overflow: hidden;
+}
+ 
+.flash-progress-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+ 
+.flash-controls { display: flex; gap: 10px; margin-top: 14px; justify-content: center; }
+ 
+.flash-deck-item {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface2);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+ 
+.flash-deck-item:hover { border-color: var(--red); }
+.flash-deck-item.active { border-color: var(--red); background: rgba(192,57,43,0.06); }
+.flash-deck-item h4 { font-size: 0.88rem; font-weight: 600; }
+.flash-deck-item span { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--ink3); }
+ 
+/* ━━━━━━━━━━━━━━━━━━━━━━ SCROLLBAR ━━━━━━━━━━━━━━━━━━━━━━ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+ 
+/* ━━━━━━━━━━━━━━━━━━━━━━ RESPONSIVE ━━━━━━━━━━━━━━━━━━━━━━ */
+@media (max-width: 768px) {
+  main { padding: 16px; }
+  .g2, .g3, .cal-layout, .notes-layout, .flash-layout, .todo-layout, .timer-layout, .dash-grid { grid-template-columns: 1fr; }
+  .calc-wrap { flex-direction: column; }
+  .calc { width: 100%; }
+  header { padding: 12px 16px; }
+  nav { padding: 0 16px; }
+}
+ 
+.row { display: flex; gap: 10px; align-items: center; }
+.row-end { display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+.mt10 { margin-top: 10px; }
+.mt14 { margin-top: 14px; }
+.empty { font-family: 'Crimson Pro', serif; font-style: italic; color: var(--ink3); text-align: center; padding: 28px; font-size: 1rem; }
+</style>
+</head>
+<body>
+ 
+<!-- HEADER -->
+<header>
+  <div class="logo-block">
+    <div class="logo-top">Midev<span>H</span>andbook</div>
+    <div class="logo-sub">Education Tools Suite</div>
+  </div>
+  <div class="header-meta">
+    <div id="live-clock">--:--:--</div>
+    <div id="live-date">Loading...</div>
+  </div>
+  <div class="header-stamp">Student<br>Edition</div>
+</header>
+ 
+<!-- NAV -->
+<nav>
+  <button class="active" onclick="showPanel('dashboard',this)"><span class="ni">🏠</span> Dashboard</button>
+  <button onclick="showPanel('calendar',this)"><span class="ni">📅</span> Calendar</button>
+  <button onclick="showPanel('notepad',this)"><span class="ni">📓</span> Notepad</button>
+  <button onclick="showPanel('calculator',this)"><span class="ni">🔢</span> Calculator</button>
+  <button onclick="showPanel('todo',this)"><span class="ni">✅</span> To-Do List</button>
+  <button onclick="showPanel('timer',this)"><span class="ni">⏱</span> Study Timer</button>
+  <button onclick="showPanel('flashcards',this)"><span class="ni">🃏</span> Flashcards</button>
+</nav>
+ 
+<main>
+ 
+<!-- ━━━━━━━━━━━━━━━━━━━━━━ DASHBOARD ━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="panel-dashboard" class="panel active">
+  <div class="dash-grid">
+    <div class="dash-welcome">
+      <h2>Welcome to <span>MidevHandbook</span></h2>
+      <p>Your complete student education toolkit — all in one place.</p>
+      <div class="quick-tools">
+        <button class="quick-tool-btn" onclick="showPanel('calendar',document.querySelectorAll('nav button')[1])">
+          <span class="qicon">📅</span>Calendar
+        </button>
+        <button class="quick-tool-btn" onclick="showPanel('notepad',document.querySelectorAll('nav button')[2])">
+          <span class="qicon">📓</span>Notepad
+        </button>
+        <button class="quick-tool-btn" onclick="showPanel('calculator',document.querySelectorAll('nav button')[3])">
+          <span class="qicon">🔢</span>Calculator
+        </button>
+        <button class="quick-tool-btn" onclick="showPanel('todo',document.querySelectorAll('nav button')[4])">
+          <span class="qicon">✅</span>To-Do
+        </button>
+        <button class="quick-tool-btn" onclick="showPanel('timer',document.querySelectorAll('nav button')[5])">
+          <span class="qicon">⏱</span>Timer
+        </button>
+        <button class="quick-tool-btn" onclick="showPanel('flashcards',document.querySelectorAll('nav button')[6])">
+          <span class="qicon">🃏</span>Flashcards
+        </button>
+      </div>
+    </div>
+    <div class="dash-side">
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+          <label>Tasks Done Today</label>
+          <strong id="dash-done">0</strong>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-info">
+          <label>Notes Saved</label>
+          <strong id="dash-notes">0</strong>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🃏</div>
+        <div class="stat-info">
+          <label>Flashcard Decks</label>
+          <strong id="dash-decks">0</strong>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-info">
+          <label>Upcoming Events</label>
+          <strong id="dash-events">0</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ━━━━━━━━━━━━━━━━━━━━━━ CALENDAR ━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="panel-calendar" class="panel">
+  <div class="cal-layout">
+    <div class="card">
+      <div class="cal-header">
+        <div class="cal-month" id="cal-month-title">Month Year</div>
+        <div class="cal-nav-btns">
+          <button onclick="calNav(-1)">‹</button>
+          <button onclick="calNav(0)">•</button>
+          <button onclick="calNav(1)">›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-grid">
+        <div class="cal-day-label">Sun</div>
+        <div class="cal-day-label">Mon</div>
+        <div class="cal-day-label">Tue</div>
+        <div class="cal-day-label">Wed</div>
+        <div class="cal-day-label">Thu</div>
+        <div class="cal-day-label">Fri</div>
+        <div class="cal-day-label">Sat</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Events</div>
+      <div id="cal-selected-date" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;">Select a date</div>
+      <div id="event-list" class="event-list"></div>
+      <div class="event-form" id="event-form" style="display:none;">
+        <input type="text" id="event-name" placeholder="Event title..." />
+        <input type="time" id="event-time" />
+        <div class="row-end">
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('event-form').style.display='none'">Cancel</button>
+          <button class="btn btn-red btn-sm" onclick="addEvent()">Add Event</button>
+        </div>
+      </div>
+      <div class="mt14">
+        <button class="btn btn-ink btn-sm" onclick="document.getElementById('event-form').style.display='flex';document.getElementById('event-form').style.flexDirection='column'">+ Add Event</button>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ━━━━━━━━━━━━━━━━━━━━━━ NOTEPAD ━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="panel-notepad" class="panel">
+  <div class="notes-layout">
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card-title"><span class="dot"></span>My Notes</div>
+      <button class="btn btn-red btn-sm" onclick="newNote()">+ New Note</button>
+      <div id="notes-list" class="notes-list"></div>
+    </div>
+    <div class="card note-editor" style="display:flex;flex-direction:column;gap:10px;">
+      <input type="text" id="note-title" placeholder="Note title..." />
+      <select id="note-subject">
+        <option value="">— Subject —</option>
+        <option>Math</option><option>Science</option><option>History</option>
+        <option>English</option><option>Art</option><option>Other</option>
+      </select>
+      <textarea id="note-body" placeholder="Write your notes here..."></textarea>
+      <div class="row-end">
+        <button class="btn btn-ghost btn-sm" onclick="deleteNote()">Delete</button>
+        <button class="btn btn-red btn-sm" onclick="saveNote()">Save Note</button>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ━━━━━━━━━━━━━━━━━━━━━━ CALCULATOR ━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="panel-calculator" class="panel">
+  <div class="calc-wrap">
+    <div class="calc">
+      <div class="calc-display">
+        <div class="calc-expr" id="calc-expr"></div>
+        <div class="calc-val" id="calc-val">0</div>
+      </div>
+      <div class="calc-btns">
+        <button class="ac" onclick="calcAC()">AC</button>
+        <button onclick="calcSign()">±</button>
+        <button onclick="calcPercent()">%</button>
+        <button class="op" onclick="calcOp('/')">÷</button>
+        <button onclick="calcNum('7')">7</button>
+        <button onclick="calcNum('8')">8</button>
+        <button onclick="calcNum('9')">9</button>
+        <button class="op" onclick="calcOp('*')">×</button>
+        <button onclick="calcNum('4')">4</button>
+        <button onclick="calcNum('5')">5</button>
+        <button onclick="calcNum('6')">6</button>
+        <button class="op" onclick="calcOp('-')">−</button>
+        <button onclick="calcNum('1')">1</button>
+        <button onclick="calcNum('2')">2</button>
+        <button onclick="calcNum('3')">3</button>
+        <button class="op" onclick="calcOp('+')">+</button>
+        <button class="zero" onclick="calcNum('0')">0</button>
+        <button onclick="calcDot()">.</button>
+        <button class="eq" onclick="calcEquals()">=</button>
+      </div>
+    </div>
+    <div style="flex:1;">
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>History</div>
+        <div id="calc-history" class="calc-history">
+          <div class="empty">No calculations yet</div>
+        </div>
+        <div class="mt10">
+          <button class="btn btn-ghost btn-sm" onclick="clearCalcHistory()">Clear History</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ━━━━━━━━━━━━━━━━━━━━━━ TO-DO ━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="panel-todo" class="panel">
+  <div class="todo-layout">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Add Task</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <input type="text" id="todo-input" placeholder="What do you need to do?" onkeydown="if(event.key==='Enter')addTodo()" />
+        <div class="g2">
+          <select id="todo-subject">
+            <option value="">Subject</option>
+            <option>Math</option><option>Science</option><option>History</option>
+            <option>English</option><option>Art</option><option>Other</option>
+          </select>
+          <select id="todo-priority">
+            <option value="med">Medium Priority</option>
+            <option value="high">High Priority</option>
+            <option value="low">Low Priority</option>
+          </select>
+        </div>
+        <input type="date" id="todo-due" />
+        <button class="btn btn-red" onclick="addTodo()">+ Add Task</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Tasks</div>
+      <div class="todo-filters">
+        <button class="filter-btn active" onclick="filterTodos('all',this)">All</button>
+        <button class="filter-btn" onclick="filterTodos('active',this)">Active</button>
+        <button class="filter-btn" onclick="filterTodos('done',this)">Done</button>
+        <button class="filter-btn" onclick="filterTodos('high',this)">🔴 High</button>
+      </div>
+      <div id="todo-list"></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ━━━━━━━━━━━━━━━━━━━━━━ TIMER ━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="panel-timer" class="panel">
+  <div class="timer-layout">
+    <div class="card">
+      <div class="timer-display">
+        <div id="timer-time">25:00</div>
+        <div class="timer-label" id="timer-label">Pomodoro Session</div>
+        <div class="timer-controls">
+          <button class="btn btn-red" id="timer-start-btn" onclick="timerToggle()">▶ Start</button>
+          <button class="btn btn-ghost" onclick="timerReset()">↺ Reset</button>
+        </div>
+      </div>
+      <div class="mt14">
+        <div class="card-title" style="margin-bottom:10px;"><span class="dot"></span>Custom Timer</div>
+        <div class="g3">
+          <div>
+            <label style="font-size:0.72rem;color:var(--ink3);font-family:'IBM Plex Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:4px;">Hours</label>
+            <input type="number" id="custom-h" value="0" min="0" max="23" style="text-align:center;" />
+          </div>
+          <div>
+            <label style="font-size:0.72rem;color:var(--ink3);font-family:'IBM Plex Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:4px;">Minutes</label>
+            <input type="number" id="custom-m" value="25" min="0" max="59" style="text-align:center;" />
+          </div>
+          <div>
+            <label style="font-size:0.72rem;color:var(--ink3);font-family:'IBM Plex Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:4px;">Seconds</label>
+            <input type="number" id="custom-s" value="0" min="0" max="59" style="text-align:center;" />
+          </div>
+        </div>
+        <div class="mt10">
+          <input type="text" id="timer-custom-label" placeholder="Session label (optional)" style="margin-bottom:8px;" />
+          <button class="btn btn-ink" onclick="setCustomTimer()">Set Timer</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Presets</div>
+      <div class="timer-presets">
+        <div class="preset-btn" onclick="setPreset(25*60,'Pomodoro Session')">
+          <span class="preset-name">🍅 Pomodoro</span>
+          <span class="preset-time">25:00</span>
+        </div>
+        <div class="preset-btn" onclick="setPreset(5*60,'Short Break')">
+          <span class="preset-name">☕ Short Break</span>
+          <span class="preset-time">5:00</span>
+        </div>
+        <div class="preset-btn" onclick="setPreset(15*60,'Long Break')">
+          <span class="preset-name">🌿 Long Break</span>
+          <span class="preset-time">15:00</span>
+        </div>
+        <div class="preset-btn" onclick="setPreset(45*60,'Deep Study')">
+          <span class="preset-name">📚 Deep Study</span>
+          <span class="preset-time">45:00</span>
+        </div>
+        <div class="preset-btn" onclick="setPreset(60*60,'Full Hour')">
+          <span class="preset-name">⏰ Full Hour</span>
+          <span class="preset-time">60:00</span>
+        </div>
+        <div class="preset-btn" onclick="setPreset(10*60,'Quick Review')">
+          <span class="preset-name">⚡ Quick Review</span>
+          <span class="preset-time">10:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ━━━━━━━━━━━━━━━━━━━━━━ FLASHCARDS ━━━━━━━━━━━━━━━━━━━━━━ -->
+<div id="panel-flashcards" class="panel">
+  <div class="flash-layout">
+    <div>
+      <div id="flash-study-area">
+        <div class="flash-card-container" onclick="flipCard()">
+          <div class="flash-card-inner" id="flash-inner">
+            <div class="flash-face flash-front">
+              <div class="flash-badge">Question</div>
+              <div class="flash-text" id="flash-front-text">Create a deck to get started!</div>
+              <div class="flash-hint">Click to flip</div>
+            </div>
+            <div class="flash-face flash-back">
+              <div class="flash-badge">Answer</div>
+              <div class="flash-text" id="flash-back-text">—</div>
+              <div class="flash-hint">Click to flip back</div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-progress-bar mt10">
+          <div class="flash-progress-fill" id="flash-progress" style="width:0%"></div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--ink3);text-align:center;margin-bottom:10px;">
+          Card <span id="flash-current">0</span> of <span id="flash-total">0</span>
+        </div>
+        <div class="flash-controls">
+          <button class="btn btn-ghost btn-sm" onclick="flashNav(-1)">‹ Prev</button>
+          <button class="btn btn-ink btn-sm" onclick="shuffleDeck()">⇌ Shuffle</button>
+          <button class="btn btn-ghost btn-sm" onclick="flashNav(1)">Next ›</button>
+        </div>
+      </div>
+      <div class="card mt14">
+        <div class="card-title"><span class="dot"></span>Add Card to Deck</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <input type="text" id="flash-q" placeholder="Question / Front..." />
+          <input type="text" id="flash-a" placeholder="Answer / Back..." />
+          <select id="flash-deck-select"></select>
+          <button class="btn btn-red btn-sm" onclick="addFlashCard()">+ Add Card</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card-title"><span class="dot"></span>Decks</div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="new-deck-name" placeholder="New deck name..." style="flex:1;" />
+        <button class="btn btn-red btn-sm" onclick="addDeck()">+</button>
+      </div>
+      <div id="flash-decks-list"></div>
+    </div>
+  </div>
+</div>
+ 
+</main>
+ 
+<script>
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NAV ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  updateDashStats();
+}
+ 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CLOCK ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function updateClock() {
+  const now = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('live-clock').textContent =
+    now.toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  document.getElementById('live-date').textContent =
+    days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+}
+setInterval(updateClock, 1000);
+updateClock();
+ 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CALENDAR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let calDate = new Date();
+let selectedDate = null;
+let calEvents = JSON.parse(localStorage.getItem('mhb-events') || '{}');
+ 
+function saveCalEvents() { localStorage.setItem('mhb-events', JSON.stringify(calEvents)); }
+ 
+function calNav(dir) {
+  if (dir === 0) { calDate = new Date(); }
+  else { calDate.setMonth(calDate.getMonth() + dir); }
+  renderCal();
+}
+ 
+function renderCal() {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('cal-month-title').textContent = months[calDate.getMonth()] + ' ' + calDate.getFullYear();
+  const grid = document.getElementById('cal-grid');
+  // Remove existing day cells (keep the 7 headers)
+  while (grid.children.length > 7) grid.removeChild(grid.lastChild);
+  const year = calDate.getFullYear(), month = calDate.getMonth();
+  const first = new Date(year, month, 1).getDay();
+  const total = new Date(year, month + 1, 0).getDate();
+  const today = new Date();
+  // Pad start
+  for (let i = 0; i < first; i++) {
+    const prev = new Date(year, month, -first + i + 1);
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell other-month';
+    cell.textContent = prev.getDate();
+    grid.appendChild(cell);
+  }
+  for (let d = 1; d <= total; d++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell';
+    cell.textContent = d;
+    const key = year + '-' + String(month+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+    if (today.getFullYear()===year && today.getMonth()===month && today.getDate()===d) cell.classList.add('today');
+    if (selectedDate === key) cell.classList.add('selected');
+    if (calEvents[key] && calEvents[key].length) cell.classList.add('has-event');
+    cell.onclick = () => selectDate(key, d);
+    grid.appendChild(cell);
+  }
+}
+ 
+function selectDate(key, d) {
+  selectedDate = key;
+  renderCal();
+  const parts = key.split('-');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('cal-selected-date').textContent = months[parseInt(parts[1])-1] + ' ' + d + ', ' + parts[0];
+  renderEventList();
+}
+ 
+function renderEventList() {
+  const list = document.getElementById('event-list');
+  const evts = calEvents[selectedDate] || [];
+  if (!evts.length) { list.innerHTML = '<div class="empty">No events this day</div>'; return; }
+  list.innerHTML = evts.map((e,i) => `
+    <div class="event-item">
+      <div class="event-info">
+        <strong>${e.name}</strong>
+        <span>${e.time || 'All day'}</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="deleteEvent(${i})" style="color:var(--red);border-color:rgba(192,57,43,0.2);">✕</button>
+    </div>`).join('');
+}
+ 
+function addEvent() {
+  if (!selectedDate) return;
+  const name = document.getElementById('event-name').value.trim();
+  if (!name) return;
+  if (!calEvents[selectedDate]) calEvents[selectedDate] = [];
+  calEvents[selectedDate].push({ name, time: document.getElementById('event-time').value });
+  saveCalEvents();
+  document.getElementById('event-name').value = '';
+  document.getElementById('event-time').value = '';
+  document.getElementById('event-form').style.display = 'none';
+  renderEventList();
+  renderCal();
+  updateDashStats();
+}
+ 
+function deleteEvent(i) {
+  calEvents[selectedDate].splice(i, 1);
+  saveCalEvents();
+  renderEventList();
+  renderCal();
+  updateDashStats();
+}
+ 
+renderCal();
+ 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NOTEPAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let notes = JSON.parse(localStorage.getItem('mhb-notes') || '[]');
+let currentNoteId = null;
+ 
+function saveNotes() { localStorage.setItem('mhb-notes', JSON.stringify(notes)); }
+ 
+function renderNotesList() {
+  const list = document.getElementById('notes-list');
+  if (!notes.length) { list.innerHTML = '<div class="empty">No notes yet</div>'; return; }
+  list.innerHTML = notes.map(n => `
+    <div class="note-item ${n.id===currentNoteId?'active':''}" onclick="loadNote('${n.id}')">
+      <h4>${n.title || 'Untitled'}</h4>
+      <span>${n.subject ? '['+n.subject+'] ' : ''}${n.date}</span>
+    </div>`).join('');
+  updateDashStats();
+}
+ 
+function newNote() {
+  const id = Date.now().toString();
+  const note = { id, title: '', body: '', subject: '', date: new Date().toLocaleDateString() };
+  notes.unshift(note);
+  saveNotes();
+  loadNote(id);
+  renderNotesList();
+}
+ 
+function loadNote(id) {
+  currentNoteId = id;
+  const n = notes.find(n => n.id === id);
+  if (!n) return;
+  document.getElementById('note-title').value = n.title;
+  document.getElementById('note-body').value = n.body;
+  document.getElementById('note-subject').value = n.subject || '';
+  renderNotesList();
+}
+ 
+function saveNote() {
+  const n = notes.find(n => n.id === currentNoteId);
+  if (!n) { alert('Select or create a note first.'); return; }
+  n.title = document.getElementById('note-title').value.trim() || 'Untitled';
+  n.body = document.getElementById('note-body').value;
+  n.subject = document.getElementById('note-subject').value;
+  n.date = new Date().toLocaleDateString();
+  saveNotes();
+  renderNotesList();
+}
+ 
+function deleteNote() {
+  if (!currentNoteId) return;
+  notes = notes.filter(n => n.id !== currentNoteId);
+  currentNoteId = null;
+  document.getElementById('note-title').value = '';
+  document.getElementById('note-body').value = '';
+  saveNotes();
+  renderNotesList();
+}
+ 
+renderNotesList();
+ 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CALCULATOR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let calcState = { val: '0', expr: '', op: null, prev: null, newNum: true };
+let calcHist = [];
+ 
+function calcDisplay() {
+  document.getElementById('calc-val').textContent = calcState.val.length > 10 ? parseFloat(calcState.val).toPrecision(8) : calcState.val;
+  document.getElementById('calc-expr').textContent = calcState.expr;
+}
+ 
+function calcNum(n) {
+  if (calcState.newNum) { calcState.val = n; calcState.newNum = false; }
+  else { calcState.val = calcState.val === '0' ? n : calcState.val + n; }
+  calcDisplay();
+}
+ 
+function calcDot() {
+  if (calcState.newNum) { calcState.val = '0.'; calcState.newNum = false; return; }
+  if (!calcState.val.includes('.')) calcState.val += '.';
+  calcDisplay();
+}
+ 
+function calcOp(op) {
+  const v = parseFloat(calcState.val);
+  if (calcState.prev !== null && !calcState.newNum) {
+    calcState.val = String(operate(calcState.prev, v, calcState.op));
+  }
+  calcState.prev = parseFloat(calcState.val);
+  calcState.op = op;
+  calcState.expr = calcState.val + ' ' + {'+':'+','-':'−','*':'×','/':'÷'}[op];
+  calcState.newNum = true;
+  calcDisplay();
+}
+ 
+function operate(a, b, op) {
+  const ops = {'+': a+b, '-': a-b, '*': a*b, '/': b===0 ? 'Error' : a/b};
+  return ops[op];
+}
+ 
+function calcEquals() {
+  if (calcState.prev === null || calcState.newNum) return;
+  const b = parseFloat(calcState.val);
+  const expr = calcState.expr + ' ' + calcState.val + ' =';
+  const result = operate(calcState.prev, b, calcState.op);
+  calcHist.unshift({ expr, result });
+  if (calcHist.length > 20) calcHist.pop();
+  renderCalcHist();
+  calcState = { val: String(result), expr: '', op: null, prev: null, newNum: true };
+  calcDisplay();
+}
+ 
+function calcAC() {
+  calcState = { val: '0', expr: '', op: null, prev: null, newNum: true };
+  calcDisplay();
+}
+ 
+function calcSign() {
+  calcState.val = String(parseFloat(calcState.val) * -1);
+  calcDisplay();
+}
+ 
+function calcPercent() {
+  calcState.val = String(parseFloat(calcState.val) / 100);
+  calcDisplay();
+}
+ 
+function renderCalcHist() {
+  const el = document.getElementById('calc-history');
+  if (!calcHist.length) { el.innerHTML = '<div class="empty">No calculations yet</div>'; return; }
+  el.innerHTML = calcHist.map(h => `
+    <div class="hist-item">
+      <div class="hist-expr">${h.expr}</div>
+      <div class="hist-result">${h.result}</div>
+    </div>`).join('');
+}
+ 
+function clearCalcHistory() { calcHist = []; renderCalcHist(); }
+ 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TO-DO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let todos = JSON.parse(localStorage.getItem('mhb-todos') || '[]');
+let todoFilter = 'all';
+ 
+function saveTodos() { localStorage.setItem('mhb-todos', JSON.stringify(todos)); updateDashStats(); }
+ 
+function addTodo() {
+  const text = document.getElementById('todo-input').value.trim();
+  if (!text) return;
+  todos.unshift({
+    id: Date.now(), text,
+    subject: document.getElementById('todo-subject').value,
+    priority: document.getElementById('todo-priority').value,
+    due: document.getElementById('todo-due').value,
+    done: false,
+    date: new Date().toLocaleDateString()
+  });
+  document.getElementById('todo-input').value = '';
+  document.getElementById('todo-due').value = '';
+  saveTodos();
+  renderTodos();
+}
+ 
+function toggleTodo(id) {
+  const t = todos.find(t => t.id === id);
+  if (t) t.done = !t.done;
+  saveTodos();
+  renderTodos();
+}
+ 
+function deleteTodo(id) {
+  todos = todos.filter(t => t.id !== id);
+  saveTodos();
+  renderTodos();
+}
+ 
+function filterTodos(f, btn) {
+  todoFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTodos();
+}
+ 
+function renderTodos() {
+  let filtered = todos;
+  if (todoFilter === 'active') filtered = todos.filter(t => !t.done);
+  else if (todoFilter === 'done') filtered = todos.filter(t => t.done);
+  else if (todoFilter === 'high') filtered = todos.filter(t => t.priority === 'high');
+  const el = document.getElementById('todo-list');
+  if (!filtered.length) { el.innerHTML = '<div class="empty">No tasks here</div>'; return; }
+  el.innerHTML = filtered.map(t => `
+    <div class="todo-item ${t.done?'done':''}">
+      <div class="todo-check ${t.done?'checked':''}" onclick="toggleTodo(${t.id})">${t.done?'✓':''}</div>
+      <div style="flex:1;">
+        <div class="todo-text">${t.text}</div>
+        <div class="todo-meta">${t.subject?'['+t.subject+'] ':''}${t.due?'Due: '+t.due:'Added: '+t.date}</div>
+      </div>
+      <span class="priority-badge pri-${t.priority}">${t.priority}</span>
+      <button class="todo-del" onclick="deleteTodo(${t.id})">✕</button>
+    </div>`).join('');
+}
+ 
+renderTodos();
+ 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TIMER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let timerSeconds = 25 * 60;
+let timerTotal = 25 * 60;
+let timerRunning = false;
+let timerInterval = null;
+let timerLabelText = 'Pomodoro Session';
+ 
+function updateTimerDisplay() {
+  const h = Math.floor(timerSeconds / 3600);
+  const m = Math.floor((timerSeconds % 3600) / 60);
+  const s = timerSeconds % 60;
+  const el = document.getElementById('timer-time');
+  if (h > 0) {
+    el.textContent = h + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  } else {
+    el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+  el.className = timerRunning ? (timerSeconds <= 10 ? 'danger' : 'running') : '';
+}
+ 
+function timerToggle() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timer-start-btn').textContent = '▶ Resume';
+  } else {
+    timerRunning = true;
+    document.getElementById('timer-start-btn').textContent = '⏸ Pause';
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) { timerSeconds--; updateTimerDisplay(); }
+      else {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timer-start-btn').textContent = '▶ Start';
+        document.getElementById('timer-time').textContent = 'DONE!';
+        document.getElementById('timer-time').className = '';
+        alert('⏰ Timer complete: ' + timerLabelText);
+      }
+    }, 1000);
+  }
+}
+ 
+function timerReset() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = timerTotal;
+  document.getElementById('timer-start-btn').textContent = '▶ Start';
+  updateTimerDisplay();
+}
+ 
+function setPreset(secs, label) {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = secs;
+  timerTotal = secs;
+  timerLabelText = label;
+  document.getElementById('timer-label').textContent = label;
+  document.getElementById('timer-start-btn').textContent = '▶ Start';
+  updateTimerDisplay();
+}
+ 
+function setCustomTimer() {
+  const h = parseInt(document.getElementById('custom-h').value) || 0;
+  const m = parseInt(document.getElementById('custom-m').value) || 0;
+  const s = parseInt(document.getElementById('custom-s').value) || 0;
+  const label = document.getElementById('timer-custom-label').value || 'Custom Session';
+  setPreset(h*3600 + m*60 + s, label);
+}
+ 
+updateTimerDisplay();
+ 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FLASHCARDS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+let decks = JSON.parse(localStorage.getItem('mhb-decks') || '[{"id":"1","name":"General","cards":[]}]');
+let activeDeckId = decks[0]?.id || '1';
+let flashIdx = 0;
+let flashFlipped = false;
+ 
+function saveDecks() { localStorage.setItem('mhb-decks', JSON.stringify(decks)); updateDashStats(); }
+ 
+function getActiveDeck() { return decks.find(d => d.id === activeDeckId); }
+ 
+function addDeck() {
+  const name = document.getElementById('new-deck-name').value.trim();
+  if (!name) return;
+  decks.push({ id: Date.now().toString(), name, cards: [] });
+  document.getElementById('new-deck-name').value = '';
+  saveDecks();
+  renderDecksList();
+}
+ 
+function setActiveDeck(id) {
+  activeDeckId = id;
+  flashIdx = 0;
+  flashFlipped = false;
+  renderDecksList();
+  renderFlashcard();
+}
+ 
+function addFlashCard() {
+  const q = document.getElementById('flash-q').value.trim();
+  const a = document.getElementById('flash-a').value.trim();
+  if (!q || !a) return;
+  const deck = getActiveDeck();
+  if (!deck) return;
+  deck.cards.push({ q, a });
+  document.getElementById('flash-q').value = '';
+  document.getElementById('flash-a').value = '';
+  saveDecks();
+  renderDecksList();
+  renderFlashcard();
+}
+ 
+function renderDecksList() {
+  const el = document.getElementById('flash-decks-list');
+  const sel = document.getElementById('flash-deck-select');
+  el.innerHTML = decks.map(d => `
+    <div class="flash-deck-item ${d.id===activeDeckId?'active':''}" onclick="setActiveDeck('${d.id}')">
+      <h4>${d.name}</h4>
+      <span>${d.cards.length} card${d.cards.length!==1?'s':''}</span>
+    </div>`).join('');
+  sel.innerHTML = decks.map(d => `<option value="${d.id}" ${d.id===activeDeckId?'selected':''}>${d.name}</option>`).join('');
+  sel.onchange = () => { activeDeckId = sel.value; setActiveDeck(sel.value); };
+}
+ 
+function renderFlashcard() {
+  const deck = getActiveDeck();
+  const total = deck?.cards?.length || 0;
+  document.getElementById('flash-total').textContent = total;
+  document.getElementById('flash-current').textContent = total ? flashIdx + 1 : 0;
+  document.getElementById('flash-progress').style.width = total ? ((flashIdx+1)/total*100)+'%' : '0%';
+  if (!total) {
+    document.getElementById('flash-front-text').textContent = 'No cards yet — add some below!';
+    document.getElementById('flash-back-text').textContent = '—';
+  } else {
+    const card = deck.cards[flashIdx];
+    document.getElementById('flash-front-text').textContent = card.q;
+    document.getElementById('flash-back-text').textContent = card.a;
+  }
+  flashFlipped = false;
+  document.getElementById('flash-inner').classList.remove('flipped');
+}
+ 
+function flipCard() {
+  flashFlipped = !flashFlipped;
+  document.getElementById('flash-inner').classList.toggle('flipped', flashFlipped);
+}
+ 
+function flashNav(dir) {
+  const deck = getActiveDeck();
+  if (!deck?.cards?.length) return;
+  flashIdx = (flashIdx + dir + deck.cards.length) % deck.cards.length;
+  renderFlashcard();
+}
+ 
+function shuffleDeck() {
+  const deck = getActiveDeck();
+  if (!deck?.cards?.length) return;
+  for (let i = deck.cards.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [deck.cards[i], deck.cards[j]] = [deck.cards[j], deck.cards[i]];
+  }
+  flashIdx = 0;
+  renderFlashcard();
+}
+ 
+renderDecksList();
+renderFlashcard();
+ 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DASHBOARD STATS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function updateDashStats() {
+  document.getElementById('dash-done').textContent = todos.filter(t => t.done).length;
+  document.getElementById('dash-notes').textContent = notes.length;
+  document.getElementById('dash-decks').textContent = decks.length;
+  const allEvts = Object.values(calEvents).flat().length;
+  document.getElementById('dash-events').textContent = allEvts;
+}
+updateDashStats();
+</script>
+</body>
+</html>
